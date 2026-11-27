@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>...</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000;color:#ddd;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.scene{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;padding:6vw;transition:opacity .5s ease}
+#black{opacity:1}.terminal{width:min(92vw,650px);font-size:clamp(11px,3.2vw,17px);font-weight:800;line-height:1.35;color:#ddd;text-shadow:0 0 5px #fff;filter:blur(.45px);white-space:pre-wrap;overflow-wrap:anywhere}
+#watch{flex-direction:column;gap:14px;text-align:center}.eye{font-family:Arial,sans-serif;font-size:clamp(62px,20vw,112px);line-height:1;color:#ddd;text-shadow:0 0 9px #fff;transform:scaleX(1.25)}.notice{font-family:Arial,sans-serif;font-size:clamp(25px,7vw,38px);letter-spacing:2px;text-shadow:0 0 8px #fff;animation:flicker 2.4s infinite}
+#red{background:#000;flex-direction:column;gap:0}.redframe{width:100%;height:min(58vh,560px);background:#a51d08;display:flex;align-items:center;justify-content:center;padding:5vw;box-shadow:0 0 20px #a51d08}.ascii{font-size:clamp(7px,2.1vw,13px);line-height:1.02;color:#ffe1bd;white-space:pre;letter-spacing:.03em;text-shadow:0 0 5px #ffd2a0}.redcaption{margin-top:24px;color:#ddd;font-size:clamp(15px,4vw,22px);letter-spacing:2px;text-align:center;text-shadow:0 0 7px #fff}
+@keyframes flicker{0%,18%,22%,60%,64%,100%{opacity:1}20%,62%{opacity:.35}}
+@media (orientation:landscape){.redframe{height:72vh;width:min(78vw,900px)}.terminal{font-size:clamp(10px,2vw,15px)}}
+</style>
+</head>
+<body>
+<div class="scene" id="black"></div>
+<div class="scene" id="errors"><div class="terminal" id="log"></div></div>
+<div class="scene" id="watch"><div class="eye">◉</div><div class="notice">ВАС ЗАМЕТИЛИ</div></div>
+<div class="scene" id="red"><div class="redframe"><div class="ascii">      .:::::.                 .-''''-.\n   .:::::::::::.             /  .--.  \\\n  :::::::::::::::           |  /    \\  |\n :::::::::::::::::          | |  ()  | |\n :::::::::::::::::          |  \\ /  |\n  :::::::::::::::            \\      /\n   :::::::::::::               '----'\n      :::::::                 /|  |\\\n       :::::                 /_||_\\</div></div><div class="redcaption">ТЫ ЗАТРОЛЛЕН</div></div>
+<script>
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const show=id=>{document.querySelectorAll('.scene').forEach(x=>x.style.opacity=0);document.getElementById(id).style.opacity=1};
+(async()=>{
+ await sleep(1400); show('errors');
+ const lines=['Starting system...','error: 0x03527737','error: 0x0266712','error: 0x02897593','error: 0x01447812','error: 0x0150974','error: 0x03873700','error: 0x0700882','error: 0x03803618','/ section at address 0x0424 is locked!'];
+ const log=document.getElementById('log');
+ for(const line of lines){log.textContent+=line+'\n';await sleep(260)}
+ await sleep(650);show('watch');await sleep(2500);show('red');
+})();
+</script>
+</body>
+</html>
